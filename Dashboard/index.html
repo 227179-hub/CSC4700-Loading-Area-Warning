@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loading Area Monitor</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+  <header><div><p class="eyebrow">CSC4700 · EDUCATIONAL SIMULATION</p><h1>Loading area monitor</h1><p class="subtitle">Distance and motion · live device state</p></div><span id="connection" class="badge">DISCONNECTED</span></header>
+  <details class="setup" open><summary>MQTT connection settings</summary><p>Use a topic-scoped dashboard token. It remains in this page's memory until the page is closed.</p>
+    <form id="form"><label>Secure MQTT WebSocket URL<input id="url" readonly value="wss://mqtt.flespi.io:443" required></label>
+    <label>Dashboard token<input id="token" type="password" autocomplete="off" required></label>
+    <label>Topic prefix<input id="prefix" readonly value="csc4700/loading-demo" required></label>
+    <button>Connect</button><button type="button" id="disconnect" class="secondary">Disconnect</button></form>
+    <div class="preview"><strong>Offline interface preview (simulated examples only)</strong><br><button type="button" id="demoNormal" class="secondary">Sample normal</button> <button type="button" id="demoWarning" class="secondary">Sample warning</button> <button type="button" id="demoUnknown" class="secondary">Sample fault</button></div>
+    <p id="message" role="status">Connect to receive live readings.</p></details>
+  <section class="summary"><div><span>DEVICE STATE</span><strong id="state">WAITING</strong><small id="fresh">No device message received</small></div><div><span>DISTANCE</span><strong id="distance">—</strong><small>Filtered distance</small></div><div><span>MOTION INPUT</span><strong id="motion">—</strong><small>PIR detects motion, not identity</small></div></section>
+  <section class="action"><div><h2>Alert acknowledgement</h2><p>Silence the buzzer for 10 seconds. The red light stays on. Repeated requests cannot extend the timer.</p><p>Device-reported buzzer: <strong id="buzzer">unknown</strong></p><p id="ackStatus" role="status" aria-live="polite"></p></div><button id="ack" disabled>Acknowledge alert</button></section>
+  <p class="logic">With motion, the warning starts at ≤ 80 cm and clears at ≥ 90 cm. Between these limits it keeps its previous state. Loss of motion clears the warning. Yellow indicates unavailable distance data.</p>
+  <footer>Simulation prototype only. Not an industrial safety system. An inactive PIR does not prove an area is empty.</footer>
+</main><script src="vendor/mqtt.min.js"></script><script src="app.js"></script></body></html>
