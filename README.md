@@ -7,7 +7,7 @@ This project uses an ESP32, HC-SR04 and PIR sensor to demonstrate a local warnin
 The Wokwi circuit and browser client implement the simulated transportation project in the design report. The work covers sensor interfaces, firmware, MQTT, browser controls and integration tests.
 
 - [Wokwi simulation](https://wokwi.com/projects/484455972943193089)
-- [Group 01 GitHub repository](https://github.com/227179-hub/CSC4700-Loading-Area-Warning). Repository access requires an invitation. The ZIP includes the complete project snapshot.
+- [Group 01 GitHub repository](https://github.com/227179-hub/CSC4700-Loading-Area-Warning). Anyone can view or clone this public repository. The ZIP includes the complete project snapshot.
 - **Live evidence**. At 40.5 cm the dashboard showed NORMAL without motion and WARNING with motion. A separate update confirmed temporary silence while WARNING was active. See report Figures A2.2, A2.3 and 5b.
 - **Offline checks**. The sensing task passed 365 host cycles. Six timing boundary cases passed separately. The browser test uses a mock broker. See [test log](docs/TEST_LOG.md).
 
